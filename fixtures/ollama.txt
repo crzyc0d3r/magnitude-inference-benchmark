@@ -1,0 +1,3 @@
+{"message":{"role":"assistant","content":"Hello"},"done":false}
+{"message":{"role":"assistant","content":" world"},"done":false}
+{"message":{"role":"assistant","content":""},"done":true,"done_reason":"stop","total_duration":800000000,"prompt_eval_count":20,"prompt_eval_cached_count":10,"prompt_eval_duration":200000000,"eval_count":2,"eval_duration":400000000}
