@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="471" height="822" viewBox="0 0 471 822" role="img" aria-labelledby="title description">
+  <title id="title">Magnitude inference benchmark · Architecture and data flow</title>
+  <desc id="description">Same prompt and output limit → Magnitude SSE endpoint. Same prompt and output limit → Ollama NDJSON endpoint. Magnitude SSE endpoint → Bounded streaming parser. Ollama NDJSON endpoint → Bounded streaming parser. Bounded streaming parser → Client timing and native counters. Client timing and native counters → Individual records and medians. Synthetic protocol fixtures → Bounded streaming parser.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-send" class="glyph"><path d="M3 20 44 5 30 44l-9-16ZM21 28 44 5M21 28l-4 12 9-5"/></g>
+    <g id="i-wave" class="glyph"><path d="M4 21v6m7-15v24m7-32v40m7-28v16m7-23v30m7-23v16m6-11v6" stroke-width="4"/></g>
+  </defs>
+  <rect x="1" y="1" width="469" height="820" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M209.69,76.34 C218.46,87.07 228.1,98.86 237.16,109.95" class="edge-bg"/><path d="M209.69,76.34 C218.46,87.07 228.1,98.86 237.16,109.95" class="edge"/><polygon class="arrow" points="239.76,107.43 243.49,117.69 234.18,111.99"/></g>
+    <g class="gray"><path d="M141.12,76.17 C130.26,89.21 119.85,104.71 114.17,121.01 104.23,149.55 103.88,160.59 114.17,189 118.58,201.17 125.81,212.78 133.87,223.15" class="edge-bg"/><path d="M141.12,76.17 C130.26,89.21 119.85,104.71 114.17,121.01 104.23,149.55 103.88,160.59 114.17,189 118.58,201.17 125.81,212.78 133.87,223.15" class="edge"/><polygon class="arrow" points="136.48,220.65 140.34,230.86 130.96,225.28"/></g>
+    <g class="gray"><path d="M313.35,189.4 C325.59,201.99 337.55,217.33 344.17,234 373.87,308.77 389.38,347.14 346.17,415 336.45,430.27 322.87,442.6 307.61,452.55" class="edge-bg"/><path d="M313.35,189.4 C325.59,201.99 337.55,217.33 344.17,234 373.87,308.77 389.38,347.14 346.17,415 336.45,430.27 322.87,442.6 307.61,452.55" class="edge"/><polygon class="arrow" points="309.71,455.49 299.02,457.68 306.01,449.3"/></g>
+    <g class="gray"><path d="M62.7,302.3 C42.65,313.3 24.37,327.83 12.17,347 -4.06,372.49 -4.06,389.5 12.17,415 21.9,430.27 35.48,442.6 50.74,452.55" class="edge-bg"/><path d="M62.7,302.3 C42.65,313.3 24.37,327.83 12.17,347 -4.06,372.49 -4.06,389.5 12.17,415 21.9,430.27 35.48,442.6 50.74,452.55" class="edge"/><polygon class="arrow" points="52.33,449.3 59.32,457.68 48.63,455.49"/></g>
+    <g class="gray"><path d="M179.17,528.26 C179.17,537.73 179.17,548.27 179.17,558.55" class="edge-bg"/><path d="M179.17,528.26 C179.17,537.73 179.17,548.27 179.17,558.55" class="edge"/><polygon class="arrow" points="182.78,558.53 179.17,568.83 175.57,558.53"/></g>
+    <g class="gray"><path d="M179.17,649.32 C179.17,658.96 179.17,669.5 179.17,679.71" class="edge-bg"/><path d="M179.17,649.32 C179.17,658.96 179.17,669.5 179.17,679.71" class="edge"/><polygon class="arrow" points="182.78,679.57 179.17,689.87 175.57,679.57"/></g>
+    <g class="gray"><path d="M179.17,415.3 C179.17,424.85 179.17,435.45 179.17,445.67" class="edge-bg"/><path d="M179.17,415.3 C179.17,424.85 179.17,435.45 179.17,445.67" class="edge"/><polygon class="arrow" points="182.78,445.48 179.17,455.78 175.57,445.48"/></g>
+    <g class="ink"><rect class="node" x="30.67" y="0" width="297" height="76" rx="14"/><circle class="well" cx="61.67" cy="38" r="20"/><use xlink:href="#i-check" transform="translate(48.47,24.8) scale(.55)"/><text x="200.17" y="32.5" class="main">Same prompt and output</text><text x="200.17" y="55.5" class="main">limit</text></g>
+    <g class="blue"><rect class="node" x="127.67" y="121" width="291" height="68" rx="14"/><circle class="well" cx="158.67" cy="155" r="20"/><use xlink:href="#i-send" transform="translate(145.47,141.8) scale(.55)"/><text x="294.17" y="161" class="main">Magnitude SSE endpoint</text></g>
+    <g class="blue"><rect class="node" x="27.67" y="234" width="303" height="68" rx="14"/><circle class="well" cx="58.67" cy="268" r="20"/><use xlink:href="#i-send" transform="translate(45.47,254.8) scale(.55)"/><text x="200.17" y="274" class="main">Ollama NDJSON endpoint</text></g>
+    <g class="green"><rect class="node" x="26.17" y="460" width="306" height="68" rx="14"/><circle class="well" cx="57.17" cy="494" r="20"/><use xlink:href="#i-wave" transform="translate(43.97,480.8) scale(.55)"/><text x="200.17" y="500" class="main">Bounded streaming parser</text></g>
+    <g class="blue"><rect class="node" x="37.17" y="573" width="284" height="76" rx="14"/><circle class="well" cx="68.17" cy="611" r="20"/><use xlink:href="#i-send" transform="translate(54.97,597.8) scale(.55)"/><text x="200.17" y="605.5" class="main">Client timing and native</text><text x="200.17" y="628.5" class="main">counters</text></g>
+    <g class="ink"><rect class="node" x="44.17" y="694" width="270" height="76" rx="14"/><circle class="well" cx="75.17" cy="732" r="20"/><use xlink:href="#i-check" transform="translate(61.97,718.8) scale(.55)"/><text x="200.17" y="726.5" class="main">Individual records and</text><text x="200.17" y="749.5" class="main">medians</text></g>
+    <g class="ink"><rect class="node" x="26.17" y="347" width="306" height="68" rx="14"/><circle class="well" cx="57.17" cy="381" r="20"/><use xlink:href="#i-grid" transform="translate(43.97,367.8) scale(.55)"/><text x="200.17" y="387" class="main">Synthetic protocol fixtures</text></g>
+  </g>
+</svg>
