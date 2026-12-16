@@ -8,7 +8,7 @@ This makes caching, missing counters, and timing definitions visible before draw
 
 Python 3.10+; the project uses only the standard library.
 
-```text
+```sh
 python -B -m unittest discover -s tests -v
 python -B benchmark.py demo
 ```
@@ -17,7 +17,7 @@ python -B benchmark.py demo
 
 For actual measurements, install and start [Magnitude](https://github.com/magnitudedev/magnitude) and [Ollama](https://github.com/ollama/ollama) separately, then load equivalent model weights and quantization in both. Discover the exact Magnitude identifier with `GET http://127.0.0.1:10100/inference/v1/models`; use the corresponding local Ollama model name. Replace both identifiers below.
 
-```text
+```sh
 python -B benchmark.py run --magnitude-model MAGNITUDE_MODEL_ID --ollama-model OLLAMA_MODEL_ID --model-spec "Same checkpoint, 4-bit quantization, same reasoning settings" --runs 5 --warmups 1 --tokens 128
 python -B benchmark.py run --magnitude-model MAGNITUDE_MODEL_ID --ollama-model OLLAMA_MODEL_ID --model-spec "Describe actual matching weights and settings here" --prompt-file prompt.txt --runs 3
 ```
@@ -45,18 +45,9 @@ Successful terminal reasons are `stop` and `length`; malformed JSON, tool calls,
 
 **Verification:** offline parser/request contract tests and the synthetic demo run on Windows. Native Magnitude/Ollama inference, Apple Silicon kernels, model loading, model parity, memory use, actual prefill/decode throughput, and hardware speedup have not been verified. Native execution returns `hardware_performance_verified: false` because the client cannot validate a controlled hardware experiment on its own.
 
-```mermaid
-flowchart LR
-    P[Same prompt and output limit] --> M[Magnitude SSE endpoint]
-    P --> O[Ollama NDJSON endpoint]
-    M --> S[Bounded streaming parser]
-    O --> S
-    S --> C[Client timing and native counters]
-    C --> R[Individual records and medians]
-    F[Synthetic protocol fixtures] --> S
-```
+![Magnitude inference benchmark · Architecture and data flow](docs/architecture.svg)
 
-## CODE MAP
+## Code map
 
 | File | Responsibility and connections |
 | --- | --- |
